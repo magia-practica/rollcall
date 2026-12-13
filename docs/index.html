@@ -36,6 +36,14 @@ img{display:block;max-width:100%;height:auto}
 .get a:hover{background:var(--amber);color:#3d2500}
 .get small{display:block;font-weight:400;font-size:14px}
 .hero .note{font-size:15px}
+.brew{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px}
+.cmd{display:flex;align-items:center;gap:4px;max-width:100%;background:#00000030;border-radius:10px;padding:4px 4px 4px 14px}
+.cmd code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;user-select:all}
+.cmd button{flex:none;min-height:36px;border:0;border-radius:8px;padding:0 12px;background:#ffffff26;color:inherit;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.cmd button:hover{background:#ffffff40}
+.cmd button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.steps .cmd{background:light-dark(#f1ecef,#1f2a34);color:var(--ink);margin-top:10px;width:fit-content}
+.steps .cmd button{background:light-dark(#e3d6dd,#2a3742)}
 .hero .shot{margin-top:14px;margin-bottom:calc(-1*clamp(90px,18vw,250px))}
 .shot img{border-radius:14px;box-shadow:0 24px 60px #0006;width:100%}
 .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,76px)}
@@ -47,11 +55,11 @@ img{display:block;max-width:100%;height:auto}
 .private{background:var(--amber);color:#2f1d00;padding-block:clamp(36px,5vw,64px);margin-top:30px}
 .private p{font-size:19px;margin-top:12px}
 .steps{padding-block:clamp(40px,6vw,76px)}
-.steps div div{border-top:1px solid var(--line);padding-block:18px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px}
-.steps div div p{margin:0}
+.steps>div>div{border-top:1px solid var(--line);padding-block:18px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px}
+.steps>div>div p{margin:0}.steps>div>div p+p,.steps .cmd+p{margin-top:10px}
 .steps>div{margin-top:22px}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding-block:24px 40px}
-@media(max-width:760px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip>div{order:0}.steps div div{grid-template-columns:minmax(0,1fr)}.get a{flex:1 1 130px}}
+@media(max-width:760px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip>div{order:0}.steps>div>div{grid-template-columns:minmax(0,1fr)}.get a{flex:1 1 130px}}
 </style>
 </head>
 <body>
@@ -64,6 +72,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding-
     <a data-file="Roll-Call-Windows.zip" href="https://github.com/magia-practica/rollcall/releases/latest">Windows<small>64-bit</small></a>
     <a data-file="Roll-Call-Linux.tar.gz" href="https://github.com/magia-practica/rollcall/releases/latest">Linux<small>Ubuntu 22.04 or newer</small></a>
   </div>
+  <div class="brew">On a Mac with Homebrew:<div class="cmd"><code>brew trust magia-practica/rollcall<br>brew install --cask magia-practica/rollcall/roll-call</code><button type="button" id="copy-hero">Copy</button></div></div>
   <p class="note" id="version">Downloads are on the releases page.</p>
   <picture class="shot"><source srcset="img/list-dark.jpg" media="(prefers-color-scheme:dark)"><img src="img/list-light.jpg" width="1800" height="1190" alt="Roll Call’s main window: a strip showing every address on the network, above a list of devices with their names, makers and addresses. Sample devices."></picture>
 </div></header>
@@ -84,7 +93,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding-
   </section>
   <section class="private"><div class="in"><h2>Your list stays on your computer</h2><p>Names, notes and settings are kept in a file on your own machine. If you ask Roll Call to look up a maker online, it sends only the half of the device’s address that identifies the maker.</p></div></section>
   <section class="in steps"><h2>Opening it the first time</h2><div>
-    <div><h3>Mac</h3><p>Open the disk image and drag Roll Call to Applications. When it asks to find devices on your local network, choose <b>Allow</b>. Without that, macOS hides makers and devices can’t be woken.</p></div>
+    <div><h3>Mac</h3><div><p>With <a href="https://brew.sh">Homebrew</a>, run these two lines in Terminal. The first tells Homebrew to trust where Roll Call comes from; on a Homebrew older than 7, run only the second. <code>brew upgrade</code> then keeps it up to date.</p><div class="cmd"><code>brew trust magia-practica/rollcall<br>brew install --cask magia-practica/rollcall/roll-call</code><button type="button" id="copy-steps">Copy</button></div><p>Or download the disk image and drag Roll Call to Applications.</p><p>Either way, when it asks to find devices on your local network, choose <b>Allow</b>. Without that, macOS hides makers and devices can’t be woken.</p></div></div>
     <div><h3>Windows</h3><p>Unzip it and open Roll Call. If SmartScreen appears, choose <b>More info</b>, then <b>Run anyway</b>.</p></div>
     <div><h3>Linux</h3><p>Unpack it and run <code>./roll-call</code>. It uses the <code>ip</code> and <code>ping</code> commands.</p></div>
   </div></section>
@@ -92,6 +101,15 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding-
 <footer><div class="in">Devices in the pictures are made up. <a href="https://github.com/magia-practica/rollcall/releases">All releases</a> · <a href="https://github.com/magia-practica/rollcall/issues">Report a problem</a></div></footer>
 <script>
 {
+  for (const b of document.querySelectorAll('.cmd button')) {
+    b.addEventListener('click', () => {
+      navigator.clipboard?.writeText(b.previousElementSibling.innerText).then(() => {
+        b.textContent = 'Copied';
+        setTimeout(() => b.textContent = 'Copy', 2000);
+      }).catch(() => {});
+    });
+  }
+
   // Points each button straight at its file once there is a release; until then they open the releases page.
   const note = document.getElementById('version');
   fetch('https://api.github.com/repos/magia-practica/rollcall/releases/latest').then(r => {
