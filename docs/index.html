@@ -35,6 +35,7 @@ img{display:block;max-width:100%;height:auto}
 .get a{display:block;background:#fff;color:#5c1a3a;border-radius:12px;padding:11px 20px;text-decoration:none;font-weight:700}
 .get a:hover{background:var(--amber);color:#3d2500}
 .get small{display:block;font-weight:400;font-size:14px}
+.also{margin-top:12px;font-size:15px}.also a{color:inherit}
 .hero .note{font-size:15px}
 .brew{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px}
 .cmd{display:flex;align-items:center;gap:4px;max-width:100%;background:#00000030;border-radius:10px;padding:4px 4px 4px 14px}
@@ -69,9 +70,10 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding-
   <p>Roll Call finds the phones, printers, speakers and computers around you, and remembers what you call them.</p>
   <div class="get">
     <a data-file="Roll-Call-macOS.dmg" href="https://github.com/magia-practica/rollcall/releases/latest">Mac<small>macOS 11 or newer</small></a>
-    <a data-file="Roll-Call-Windows.zip" href="https://github.com/magia-practica/rollcall/releases/latest">Windows<small>64-bit</small></a>
-    <a data-file="Roll-Call-Linux.tar.gz" href="https://github.com/magia-practica/rollcall/releases/latest">Linux<small>Ubuntu 22.04 or newer</small></a>
+    <a data-file="Roll-Call-Windows.msi" href="https://github.com/magia-practica/rollcall/releases/latest">Windows<small>64-bit installer</small></a>
+    <a data-file="Roll-Call-Linux.deb" href="https://github.com/magia-practica/rollcall/releases/latest">Linux<small>Ubuntu and Debian</small></a>
   </div>
+  <p class="also">Also: <a data-file="Roll-Call-Linux.flatpak" href="https://github.com/magia-practica/rollcall/releases/latest">Flatpak</a> for any Linux · <a data-file="Roll-Call-Windows.zip" href="https://github.com/magia-practica/rollcall/releases/latest">Windows zip</a> · <a data-file="Roll-Call-Linux.tar.gz" href="https://github.com/magia-practica/rollcall/releases/latest">Linux tar.gz</a></p>
   <div class="brew">On a Mac with Homebrew:<div class="cmd"><code>brew trust magia-practica/rollcall<br>brew install --cask magia-practica/rollcall/roll-call</code><button type="button" id="copy-hero">Copy</button></div></div>
   <p class="note" id="version">Downloads are on the releases page.</p>
   <picture class="shot"><source srcset="img/list-dark.jpg" media="(prefers-color-scheme:dark)"><img src="img/list-light.jpg" width="1800" height="1190" alt="Roll Call’s main window: a strip showing every address on the network, above a list of devices with their names, makers and addresses. Sample devices."></picture>
@@ -94,8 +96,8 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding-
   <section class="private"><div class="in"><h2>Your list stays on your computer</h2><p>Names, notes and settings are kept in a file on your own machine. If you ask Roll Call to look up a maker online, it sends only the half of the device’s address that identifies the maker.</p></div></section>
   <section class="in steps"><h2>Opening it the first time</h2><div>
     <div><h3>Mac</h3><div><p>With <a href="https://brew.sh">Homebrew</a>, run these two lines in Terminal. The first tells Homebrew to trust where Roll Call comes from; on a Homebrew older than 7, run only the second. <code>brew upgrade</code> then keeps it up to date.</p><div class="cmd"><code>brew trust magia-practica/rollcall<br>brew install --cask magia-practica/rollcall/roll-call</code><button type="button" id="copy-steps">Copy</button></div><p>Or download the disk image and drag Roll Call to Applications.</p><p>Either way, when it asks to find devices on your local network, choose <b>Allow</b>. Without that, macOS hides makers and devices can’t be woken.</p></div></div>
-    <div><h3>Windows</h3><p>Unzip it and open Roll Call. If SmartScreen appears, choose <b>More info</b>, then <b>Run anyway</b>.</p></div>
-    <div><h3>Linux</h3><p>Unpack it and run <code>./roll-call</code>. It uses the <code>ip</code> and <code>ping</code> commands.</p></div>
+    <div><h3>Windows</h3><div><p>Open the installer. It adds Roll Call to the Start menu, and a newer one replaces an older one. If SmartScreen appears, choose <b>More info</b>, then <b>Run anyway</b>.</p><p>The zip needs no installing: unzip it and open Roll Call.</p></div></div>
+    <div><h3>Linux</h3><div><p>On Ubuntu or Debian, install the .deb from the folder it downloaded to:</p><div class="cmd"><code>sudo apt install ./Roll-Call-Linux.deb</code><button type="button">Copy</button></div><p>On any other Linux, use the Flatpak. The first time, it also fetches the shared Freedesktop runtime from Flathub.</p><div class="cmd"><code>flatpak install --user Roll-Call-Linux.flatpak</code><button type="button">Copy</button></div><p>Or unpack the tar.gz and run <code>./roll-call</code>. It uses the <code>ip</code> and <code>ping</code> commands.</p></div></div>
   </div></section>
 </main>
 <footer><div class="in">Devices in the pictures are made up. <a href="https://github.com/magia-practica/rollcall/releases">All releases</a> · <a href="https://github.com/magia-practica/rollcall/issues">Report a problem</a></div></footer>
