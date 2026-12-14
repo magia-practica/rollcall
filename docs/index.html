@@ -46,7 +46,54 @@ img{display:block;max-width:100%;height:auto}
 .steps .cmd{background:light-dark(#f1ecef,#1f2a34);color:var(--ink);margin-top:10px;width:fit-content}
 .steps .cmd button{background:light-dark(#e3d6dd,#2a3742)}
 .hero .shot{margin-top:14px;margin-bottom:calc(-1*clamp(90px,18vw,250px))}
-.shot img{border-radius:14px;box-shadow:0 24px 60px #0006;width:100%}
+.shot img{border-radius:14px;box-shadow:0 24px 60px #0006;width:100%}.app{--w-bg:light-dark(#edf1f4,#10161c);--w-surface:light-dark(#fff,#18212a);--w-sunken:light-dark(#f4f7f9,#121a21);--w-line:light-dark(#dae1e7,#2a3742);--w-ink:light-dark(#17212b,#e8eef3);--w-sub:light-dark(#566472,#9cabb9);--w-faint:light-dark(#a9b5c0,#52616f);--w-accent:light-dark(#8a2c5a,#ec93bc);--w-on-accent:light-dark(#fff,#2b0c1c);--w-soft:light-dark(#f7e8f0,#3a2130);--w-online:light-dark(#1f8a5b,#57cf97);--w-wake:light-dark(#f4b23c,#f4b84f);position:relative;overflow:hidden;background:var(--w-bg);color:var(--w-ink);border-radius:14px;box-shadow:0 24px 60px #0006;font-size:14px;line-height:1.3;padding:0 clamp(14px,2.2vw,26px) clamp(14px,2vw,22px)}
+.app .bar{display:flex;gap:8px;padding:14px 0 6px}.app .bar span{width:12px;height:12px;border-radius:50%;background:var(--w-line)}
+.app .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:6px}
+.app .count{font-weight:700;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.01em}
+@property --n{syntax:"<integer>";inherits:false;initial-value:14}
+.app .n{--n:14;counter-reset:n var(--n);animation:count 4.2s 0.6s linear backwards}.app .n::before{content:counter(n)}
+@keyframes count{from{--n:0}to{--n:14}}
+.app .meta{color:var(--w-sub);margin-top:6px;font-size:13px}.app .meta b{color:var(--w-ink);font-weight:600}
+.app .when{display:inline-grid}.app .when>span{grid-area:1/1}
+.app .busy{opacity:0;animation:busy 9.0s 0.6s infinite backwards}.app .idle{animation:idle 9.0s 0.6s infinite backwards}
+@keyframes busy{0%,46.7%{opacity:1}48.7%,100%{opacity:0}}
+@keyframes idle{0%,46.7%{opacity:0}48.7%,100%{opacity:1}}
+.app .btns{display:flex;gap:8px;flex:none}
+.app .btn{border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px;white-space:nowrap}
+.app .btn.q{background:var(--w-surface);border:1px solid var(--w-line)}.app .btn.p{background:var(--w-accent);color:var(--w-on-accent)}
+.app .strip{position:relative;display:flex;align-items:center;justify-content:space-between;height:46px;margin-top:18px;padding:0 12px;background:var(--w-sunken);border-radius:10px;overflow:hidden}
+.app .strip i{flex:none;width:clamp(1.5px,.26vw,3px);height:3px;border-radius:3px;background:color-mix(in srgb,var(--w-sunken),var(--w-faint) 60%)}
+.app .strip i:not([class]){animation:pass var(--loop) var(--t) infinite backwards}
+@keyframes pass{0%,100%{height:3px;background:color-mix(in srgb,var(--w-sunken),var(--w-faint) 60%)}1%{height:16px;background:var(--w-wake)}6%{height:3px;background:color-mix(in srgb,var(--w-sunken),var(--w-faint) 60%)}}
+.app .strip i.on{height:28px;background:var(--w-online)}.app .strip i.new{height:28px;background:var(--w-accent)}.app .strip i.off{height:12px;background:color-mix(in srgb,var(--w-sunken),var(--w-sub) 55%)}
+.app .strip i[class]{animation:rise .35s var(--t) cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes rise{from{height:3px;background:var(--w-wake)}}
+.app .beam{position:absolute;inset:0 auto 0 0;width:90px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--w-wake) 35%,transparent));left:-90px;animation:beam var(--loop) 0.6s infinite linear backwards;pointer-events:none}
+@keyframes beam{0%{left:-90px;opacity:1}46.7%{left:calc(100% - 90px);opacity:1}49%,100%{left:calc(100% - 90px);opacity:0}}
+.app .chips{display:flex;gap:6px;align-items:center;margin-top:16px;font-size:13px;color:var(--w-sub);white-space:nowrap;overflow:hidden}
+.app .search{flex:0 1 220px;background:var(--w-sunken);border:1px solid var(--w-line);border-radius:9px;padding:8px 12px;overflow:hidden;text-overflow:ellipsis}
+.app .chip{border-radius:99px;padding:6px 12px}.app .chip em{font-style:normal;opacity:.75}.app .chip.on{background:var(--w-soft);color:var(--w-accent)}
+.app .list{margin-top:16px}
+.app .sect{font-weight:600;margin:14px 0 8px}.app .sect em{font-style:normal;color:var(--w-sub);font-weight:400;margin-left:4px}
+.app .group{background:var(--w-surface);border-radius:12px;padding:0 14px}
+.app .dev{display:grid;grid-template-columns:36px minmax(0,2.3fr) minmax(0,1.3fr) minmax(0,1.1fr) 70px;align-items:center;gap:14px;padding:10px 0}
+.app .dev+.dev{border-top:1px solid var(--w-line)}
+.app .tile{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;position:relative}
+.app .tile::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:var(--w-online);border:2px solid var(--w-surface)}
+.app .tile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app .tile.green{background:light-dark(#dcefe5,#1d3a2d);color:light-dark(#1f6b48,#8fe0b6)}.app .tile.grey{background:light-dark(#e6ebef,#2a3440);color:var(--w-sub)}.app .tile.amber{background:light-dark(#f6ead2,#3a2f1c);color:light-dark(#7a5410,#f2cd8a)}.app .tile.slate{background:light-dark(#e3e8ef,#283342);color:light-dark(#3e5068,#b6c4d6)}
+.app .who strong{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.app .who small{display:block;color:var(--w-sub);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .pill{display:inline-block;background:var(--w-accent);color:var(--w-on-accent);border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:600}
+.app .mk{color:var(--w-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .dev code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}.app .st{color:var(--w-online);font-weight:600;font-size:13px}
+.app .fresh{animation:arrive .5s var(--t) cubic-bezier(.2,.9,.3,1.2) backwards}
+.app .fresh .pill{animation:glow 1.6s calc(var(--t) + .4s) 2 ease-in-out}
+@keyframes arrive{from{opacity:0;transform:translateX(-14px)}}
+@keyframes glow{50%{transform:scale(1.15)}}
+.app .toast{position:absolute;left:50%;top:8px;font-size:13px;padding:7px 14px;transform:translateX(-50%);background:var(--w-ink);color:var(--w-bg);border-radius:10px;padding:10px 16px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px #0004;opacity:0;animation:toast 4s var(--t) both}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+@media(max-width:760px){.app .btn.q,.app .mk,.app .dev code,.app .chip:nth-child(n+4){display:none}.app .dev{grid-template-columns:36px minmax(0,1fr) 56px}.app .top{flex-direction:column}.app .btns{display:none}}
+@media(prefers-reduced-motion:reduce){.app *,.app *::before{animation:none!important}.app .busy{opacity:0}.app .idle{opacity:1}}
 .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,76px)}
 .row.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.row.flip>div{order:2}
 .row p,.four p,.steps p{color:var(--sub);margin-top:12px}
@@ -76,7 +123,21 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:15px;padding-
   <p class="also">Also: <a data-file="Roll-Call-Linux.flatpak" href="https://github.com/magia-practica/rollcall/releases/latest">Flatpak</a> for any Linux · <a data-file="Roll-Call-Windows.zip" href="https://github.com/magia-practica/rollcall/releases/latest">Windows zip</a> · <a data-file="Roll-Call-Linux.tar.gz" href="https://github.com/magia-practica/rollcall/releases/latest">Linux tar.gz</a></p>
   <div class="brew">On a Mac with Homebrew:<div class="cmd"><code>brew trust magia-practica/tap<br>brew install --cask magia-practica/tap/roll-call</code><button type="button" id="copy-hero">Copy</button></div></div>
   <p class="note" id="version">Downloads are on the releases page.</p>
-  <picture class="shot"><source srcset="img/list-dark.jpg" media="(prefers-color-scheme:dark)"><img src="img/list-light.jpg" width="1800" height="1190" alt="Roll Call’s main window: a strip showing every address on the network, above a list of devices with their names, makers and addresses. Sample devices."></picture>
+  <div class="shot"><div class="app" role="img" aria-label="Roll Call’s main window checking a network: a sweep runs across a strip of every address, bars rise for each device it finds, and two new devices appear at the top of the list. Sample devices.">
+<div aria-hidden="true">
+<div class="bar"><span></span><span></span><span></span></div>
+<div class="top"><div><div class="count"><span class="n"></span> devices online</div><div class="meta"><b>Home</b> · Wi-Fi · <span class="when"><span class="busy">checking…</span><span class="idle">checked just now</span></span></div></div>
+<div class="btns"><span class="btn q">•••</span><span class="btn q wake">Wake a device</span><span class="btn p">Check now</span></div></div>
+<div class="strip" style="--loop:9.0s;--sweep:46.7%"><div class="beam"></div><i class="on" style="--t:0.62s"></i><i style="--t:0.67s"></i><i style="--t:0.72s"></i><i style="--t:0.76s"></i><i style="--t:0.81s"></i><i style="--t:0.86s"></i><i class="on" style="--t:0.90s"></i><i style="--t:0.95s"></i><i style="--t:1.00s"></i><i style="--t:1.04s"></i><i class="on" style="--t:1.09s"></i><i style="--t:1.14s"></i><i style="--t:1.18s"></i><i style="--t:1.23s"></i><i style="--t:1.28s"></i><i class="on" style="--t:1.32s"></i><i style="--t:1.37s"></i><i style="--t:1.42s"></i><i class="on" style="--t:1.46s"></i><i style="--t:1.51s"></i><i class="on" style="--t:1.56s"></i><i style="--t:1.60s"></i><i style="--t:1.65s"></i><i style="--t:1.70s"></i><i class="on" style="--t:1.74s"></i><i style="--t:1.79s"></i><i style="--t:1.84s"></i><i style="--t:1.88s"></i><i class="new" style="--t:1.93s"></i><i style="--t:1.98s"></i><i style="--t:2.02s"></i><i class="on" style="--t:2.07s"></i><i style="--t:2.12s"></i><i style="--t:2.16s"></i><i style="--t:2.21s"></i><i style="--t:2.26s"></i><i class="off" style="--t:2.30s"></i><i style="--t:2.35s"></i><i style="--t:2.40s"></i><i style="--t:2.44s"></i><i style="--t:2.49s"></i><i class="new" style="--t:2.54s"></i><i style="--t:2.58s"></i><i style="--t:2.63s"></i><i style="--t:2.68s"></i><i style="--t:2.72s"></i><i style="--t:2.77s"></i><i style="--t:2.82s"></i><i style="--t:2.86s"></i><i class="on" style="--t:2.91s"></i><i style="--t:2.96s"></i><i style="--t:3.00s"></i><i style="--t:3.05s"></i><i style="--t:3.10s"></i><i style="--t:3.14s"></i><i style="--t:3.19s"></i><i style="--t:3.24s"></i><i style="--t:3.28s"></i><i style="--t:3.33s"></i><i style="--t:3.38s"></i><i style="--t:3.42s"></i><i style="--t:3.47s"></i><i style="--t:3.52s"></i><i style="--t:3.56s"></i><i style="--t:3.61s"></i><i style="--t:3.66s"></i><i style="--t:3.70s"></i><i style="--t:3.75s"></i><i style="--t:3.80s"></i><i style="--t:3.84s"></i><i style="--t:3.89s"></i><i style="--t:3.94s"></i><i style="--t:3.98s"></i><i style="--t:4.03s"></i><i style="--t:4.08s"></i><i style="--t:4.12s"></i><i style="--t:4.17s"></i><i style="--t:4.22s"></i><i style="--t:4.26s"></i><i style="--t:4.31s"></i><i style="--t:4.36s"></i><i style="--t:4.40s"></i><i style="--t:4.45s"></i><i style="--t:4.50s"></i><i style="--t:4.54s"></i><i style="--t:4.59s"></i><i style="--t:4.64s"></i><i style="--t:4.68s"></i><i style="--t:4.73s"></i><i style="--t:4.78s"></i></div>
+<div class="chips"><span class="search">Search name, maker, notes</span><span class="chip on">All <em>18</em></span><span class="chip">Online <em>14</em></span><span class="chip">Offline <em>4</em></span><span class="chip">New <em>2</em></span></div>
+<div class="list">
+<div class="sect fresh" style="--t:1.93s">New on your network <em>2</em></div>
+<div class="group"><div class="dev fresh" style="--t:1.93s"><span class="tile green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h8v8H8zM10 4v4M14 4v4M10 16v4M14 16v4M4 10h4M4 14h4M16 10h4M16 14h4"/></svg></span><span class="who"><strong>Espressif device<b class="pill">New</b></strong><small>Smart home</small></span><span class="mk">Espressif</span><code>192.168.1.82</code><span class="st">Online</span></div><div class="dev fresh" style="--t:2.54s"><span class="tile grey"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5M12 16.4v.1"/></svg></span><span class="who"><strong>Unknown device<b class="pill">New</b></strong></span><span class="mk">Private address</span><code>192.168.1.118</code><span class="st">Online</span></div></div>
+<div class="sect">Online <em>12</em></div>
+<div class="group"><div class="dev "><span class="tile amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg></span><span class="who"><strong>EPSON ET-4850 Series</strong><small>ET-4850</small></span><span class="mk">Seiko Epson</span><code>192.168.1.60</code><span class="st">Online</span></div><div class="dev "><span class="tile slate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v6H5zM5 13h14v6H5zM8 8h.1M8 16h.1"/></svg></span><span class="who"><strong>Family photos</strong><small>Backs itself up on Sundays.</small></span><span class="mk">Synology</span><code>192.168.1.70</code><span class="st">Online</span></div><div class="dev "><span class="tile green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l12-4 2 6-12 4zM8 14l1 5H5M18 8l2-1"/></svg></span><span class="who"><strong>Front door</strong><small>Camera or doorbell</small></span><span class="mk">Ring</span><code>192.168.1.91</code><span class="st">Online</span></div><div class="dev "><span class="tile amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><span class="who"><strong>Hall lights</strong><small>BSB002</small></span><span class="mk">Philips Lighting</span><code>192.168.1.90</code><span class="st">Online</span></div></div>
+</div>
+<div class="toast" style="--t:4.80s">2 new devices joined your network</div>
+</div></div></div>
 </div></header>
 <main>
   <section class="in four">
